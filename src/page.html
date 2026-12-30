@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#191511">
+  <title>The Last Supper</title>
+  <link rel="icon" href="data:,">
+  <style>/*STYLE*/</style>
+</head>
+<body>
+  <main id="stage">
+    <canvas id="view" aria-label="The Last Supper, an interactive painting" tabindex="0"></canvas>
+    <div id="overlay" data-mode="home" hidden>
+      <nav id="tools" aria-label="Game controls">
+        <button id="home" class="icon" title="Main menu (Esc)" aria-label="Main menu"><svg viewBox="0 0 24 24"><path d="M3 9 12 3 21 9M3 10H21M5 10V19M10 10V19M14 10V19M19 10V19M3 20H21"/></svg></button>
+        <div class="space"></div>
+        <button id="inspect" class="icon" title="Look around (I)" aria-label="Look around"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.3"/></svg></button>
+        <button id="audio" class="icon" title="Sound (M)" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="loud" d="M15.5 8Q19.5 12 15.5 16M18.5 5Q25.5 12 18.5 19"/><path class="quiet" d="M16 9L22 15M22 9L16 15"/></svg></button>
+        <button id="fullscreen" class="icon" title="Fullscreen (F)" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V4H9M15 4H21V9M3 15V20H9M15 20H21V15"/></svg></button>
+        <button id="help" class="icon" title="How to play (?)" aria-label="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9A2.8 2.8 0 1 1 13.2 11.6Q12 12 12 14M12 17v.2"/></svg></button>
+      </nav>
+      <section id="opening">
+        <header><h1>The Last Supper</h1><p class="verse">“One of you will betray me.”</p></header>
+        <div class="actions">
+          <button id="play" class="primary">Play the painting</button>
+          <button id="follow" class="plain">Follow the day <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+      <section id="puzzle" hidden>
+        <header><div id="count"></div><p id="prompt"></p></header>
+        <div class="console">
+          <div class="roster" aria-label="Select a disciple" role="group">
+            <button data-slot="0"></button><span id="linkA" aria-hidden="true"></span>
+            <button data-slot="1"></button><span id="linkB" aria-hidden="true"></span>
+            <button data-slot="2"></button>
+          </div>
+          <div class="secondary">
+            <button id="reset" class="minor">Reset group</button>
+            <button id="hold" class="minor">Hold to study</button>
+            <button id="timeline" class="minor">Timeline</button>
+          </div>
+        </div>
+      </section>
+      <section id="day" hidden>
+        <header><div id="place">Jerusalem</div><h2 id="stop"></h2><p id="caption"></p></header>
+        <div id="chronology">
+          <button id="dayPuzzle" class="primary" hidden>Play the painting</button>
+          <div id="rail">
+            <button id="pause" class="icon" aria-label="Play or pause" title="Play or pause (Space)">
+              <svg viewBox="0 0 24 24"><path class="paused" d="M7 4L20 12 7 20Z"/><path class="playing" d="M8 5V19M16 5V19"/></svg>
+            </button>
+            <div class="segments"><input id="scrub" type="range" min="0" max="10000" value="0" step="1" aria-label="Time of day"><div id="events"></div></div>
+          </div>
+          <div id="timeTip">Drag through time</div>
+        </div>
+      </section>
+      <section id="ending" hidden>
+        <div class="actions"><button id="continue" class="primary">Continue to the garden</button><button id="again" class="plain">Play again</button></div>
+      </section>
+      <section id="explore" hidden>
+        <button id="leave" class="minor">Back</button>
+        <div id="exploreTip"></div>
+      </section>
+    </div>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <form method="dialog"><button class="icon close" aria-label="Close">×</button></form>
+      <h2 id="guideTitle">How to play</h2>
+      <h3>The painting</h3>
+      <p>Choose a disciple by his face or name. Drag left to rewind his gesture or right to advance it. Release when his head and hands fit the chalk drawing.</p>
+      <p>Match all three to move on. An arrow between names means moving one also moves the next. Hold <em>Study</em> to see the finished group.</p>
+      <h3>The day</h3>
+      <p>Follow the water carrier, enter the upper room and travel on to Gethsemane. Drag the timeline or choose a scene. Use the eye to look around.</p>
+      <p class="keys">1–3 &nbsp; Choose &nbsp; · &nbsp; ← → &nbsp; Move &nbsp; · &nbsp; Space &nbsp; Study or pause<br>R &nbsp; Reset group &nbsp; · &nbsp; I &nbsp; Look around &nbsp; · &nbsp; Esc &nbsp; Back</p>
+    </dialog>
+    <div id="loading" role="status">The Last Supper</div>
+    <div id="message" aria-live="polite"></div>
+  </main>
+  <script>/*CODE*/</script>
+</body>
+</html>
